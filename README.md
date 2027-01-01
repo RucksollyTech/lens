@@ -1,63 +1,157 @@
-# Lens 0.5.2 · Browser guide and Studio
+# Lens 0.5.9 user guide
 
-Click What can I do? at the top of Lens or Studio. Choose a shortcut to see the relevant controls. Examples are editable. Direct Colab writing remains experimental.
-Extract the ZIP. Disable older copies in chrome://extensions, turn on Developer mode, click Load unpacked and select the Lens folder containing manifest.json. Pin the extension and refresh your website. Click the toolbar icon to open or close Lens. To open Studio directly, use the extension's Options page.
-You can view this app here https://get-lens-guide.tidycalf16.chatgpt.site/ .
-Or simply download it here https://get-lens-guide.tidycalf16.chatgpt.site/Lens-v0.5.9.zip
+Lens is a desktop Chrome extension for understanding websites, finding controls, taking guided tours and working with Markdown and Jupyter notebooks. This guide describes the features included in version 0.5.9 and their practical limits.
 
-## Browser
-Enter a goal. Simplify page groups relevant controls. Guide me highlights them. Layout changes are saved locally by origin. Voice commands on supported systems include “guide me to pricing”, “simplify page EC2” and “find link events”. Local US English recognition requires its language pack and microphone access.
+## Install and open
 
-Try “Which footer link leads to events?” on demo.html. Allow file access temporarily or serve the extracted folder with python3 -m http.server 8080 --bind 127.0.0.1 and open http://127.0.0.1:8080/demo.html. Teal marks the current suggestion. Use Next match and confirm before opening. Preview requests the eligible same-origin page only when clicked and extracts its title and description. Normal focus cards can navigate directly.
+1. Extract the project ZIP to a folder you will keep on your computer.
+2. Open `chrome://extensions` in desktop Chrome and enable Developer mode.
+3. Choose **Load unpacked** and select the `Lens` folder containing `manifest.json`.
+4. Disable older installed copies, pin Lens and refresh existing tabs.
+5. Open a regular website and click the teal Lens icon. Click again to close it.
 
-In Explore this site, Find related pages proposes up to four same-origin public URLs. Inspect these before approving GET requests. Requests omit credentials and reject redirects and query URLs. Sites can still see the requests. Only static HTML and links are inspected. Keep goal across pages reapplies the goal after up to four full same-origin loads in this tab within ten minutes. Navigate yourself. Closing Lens stops following. Single-page apps may need Rescan. AWS public EC2 shortcuts are built in. Reopen Lens after cross-origin sign-in.
+Choose **What can I do?** for shortcuts and editable examples. To open Studio directly, use Lens's **Options** entry in Chrome's extension manager. The hosted website distributes the ZIP. It does not install or run the extension automatically.
 
-Review WebMCP tools lists callable tools if exposed through document.modelContext. Site tools are untrusted and may change account data. Check the JSON and confirm only calls you understand. No model executes a tool. Ordinary pages may expose none.
+## Browser features and examples
 
-## Studio
-Open Studio transfers the current Lens draft, otherwise selected text or a page outline, up to 50,000 characters, and the goal via temporary Chrome session storage. Use Open notebook or Markdown in Studio for the entire local file. In Colab download the notebook as .ipynb first. Studio edits a separate copy. It never runs code or writes directly into Colab. Code edits clear obsolete outputs. Export before closing. Review any suggestions before inserting or replacing. Use Undo and Redo for changes.
+| What you can do | How to use it | Example or result |
+| --- | --- | --- |
+| Understand a page | Open Lens and read its summary. Use **Rescan** after changes. | An overview of the website's main content. On-device AI improves summaries when available. |
+| Simplify a page | Enter a goal and choose **Simplify page**. | “I want to create an EC2 instance” shows built-in EC2 console, walkthrough, instance-type and pricing destinations on AWS. |
+| Find shopping categories | Enter a shopping goal and choose **Simplify page**. | “I need a wedding shoe” suggests available footwear categories and search controls. English and German category vocabulary is supported. |
+| Follow a tour | Leave the goal empty and choose **Guide me**. | Highlights visible search, navigation, categories and other useful controls. |
+| Take a focused tour | Enter a goal and choose **Guide me**. | “Show me my shopping bag” guides you to matching controls if present. |
+| Find a link | Enter a question and choose **Find link**. | “Which footer link leads to events?” restricts matching to the footer. |
+| Preview a destination | In a link result choose **Preview public page**, when offered. | Read a public title and description before opening the destination. |
+| Explore related pages | Under **Explore this site**, choose **Find related pages**. | Enter “events”, review the proposed URLs and approve the search. |
+| Continue a goal | Choose **Keep goal across pages** and navigate yourself. | Reapply a goal on up to four full page loads on the same origin and tab within ten minutes. |
+| Change the layout | In the simplified view switch between grid and list. | Lens remembers the preference locally for that website origin. |
+| Use voice | Choose **Speak** if available. | “Guide me pricing” or “Find link events”. Local US English recognition and microphone access are required. |
+| Inspect site tools | Choose **Review WebMCP tools**. | View exposed tool descriptions and input schemas, enter JSON arguments, review and confirm a call. |
 
-Choose an AI task and scope. Nearby means two cells on either side. Text outputs are capped at 5,000 characters per cell. Large prompts may exceed local capacity. Screenshots require local multimodal support. OpenAI and Gemini are optional, only in Studio. Choose a provider, review and redact the actual prompt and approve each request. Use a valid model ID available to your account. The dedicated extension page sends the prompt directly to the provider with your own API key. Provider charges and data policies apply. Chrome may remember host permissions. Lens never saves the key and clears the input on close. Do not send sensitive material. Local models may require a download. There is no automatic cloud fallback.
+### Using the tour
 
-Exports include notebook, full or selected Markdown, Python code cells, HTML, print to PDF, basic text-based Word and PowerPoint. Office exports are drafts, not layout-preserving conversions. HTML math uses MathML. Notebook preview ignores embedded HTML, images and interactive outputs. The original notebook JSON retains untouched outputs. No autosave.
+Use **Next**, **Back**, **End tour** and the stop dropdown. **Highlights** selects representative stops. **All** includes the eligible list found by the scan. To discover a menu's options, open the menu yourself and choose **Rescan** in the tour. This rescan starts a whole-page tour.
 
-## Validation
-Run python smoke.py with Python Playwright, Chromium and optional CHROME executable path. Run node worker-test.js for the simulated tab lifecycle. Tests use synthetic pages and mock provider and WebMCP responses. No authenticated account, live model, microphone, system print dialog or full extension installation was tested here. Browser controls inside closed shadow roots or frames can be inaccessible. AI results may be incorrect.
+Lens attempts to avoid hidden, clipped, obstructed and oversized controls. It can inspect up to 1,200 rendered controls plus main section headings. This is a scan limit, not a promise of complete website coverage. Closed shadow roots, frames, virtualized content and custom controls may be inaccessible.
 
-## 0.4.1 · Notebook keyboard fix
-After installing, refresh the notebook page. In Notebook & Markdown search for 3a, select the solution, verify its full contents in step 2 and type a request into step 3. Preview rewrite uses local AI. Copy the suggestion, discard it or apply it to the Lens draft. Undo is available immediately after applying. For other models choose Edit in Studio. If a website still blocks editing, open Lens Options from chrome://extensions and load the notebook directly into Studio.
+The tour highlights controls without activating them. Use the original site for actions. **Original page** closes the simplified view. The small moving ring beside status text indicates processing. **Cancel** dismisses a pending page-analysis result.
 
-## 0.4.2 · Review rewrite
-In Notebook & Markdown enter an instruction such as “Shorten 3a and preserve all equations” and click Preview rewrite. With an empty draft Lens tries to select a single matching numbered text cell. If you already have a draft it takes priority. Check the original before accepting. A dialog shows loading, errors, or a side-by-side editable proposal. Reject closes it. Use in draft affects Lens only. Apply to text cell requires a visible standard textarea within a recognized Markdown cell and unchanged source. Rich editors including Monaco and CodeMirror are excluded. Copy suggestion and paste into the text cell if the live editor is unsupported. For a reliable file workflow load a .ipynb under Notebook & Markdown, select its text cell, then Apply & download notebook. This exports a new file rather than overwriting the online notebook. Studio remains an alternative if local AI is unavailable.
+### Link results and shopping suggestions
 
-## 0.5 · Notebook first
-Open Lens on Colab or JupyterLab. Notebook & Markdown shows a local outline immediately and automatically requests a summary if the on-device model is available. Summarize manually to retry. The summary samples up to 32 short cell excerpts across the notebook. Use Read page after scrolling or loading additional cells. For full indexing import an .ipynb. Imported notebooks include code and saved text output excerpts in local context. No code runs.
+Teal highlights the selected link and amber highlights other matches. Use **Previous** or **Next match** to review them. **Yes, open new tab** follows the selected destination. **No, stay here** cancels. Ordinary links in the simplified view navigate directly.
 
-Enter “Shorten the solution to 3a” or “Simplify the evaluation section” and click Edit. Lens matches cell headings, asks you to resolve ties, and gives the local model up to two nearby cells on either side. Check the original and the proposed Markdown. Only one text cell can be edited per preview. Use visible text picks the first visible text cell. The section list jumps to any indexed text cell. Changes to live pages still require a compatible textarea or manual paste. Imported edits download a new notebook. Studio remains separate and optional.
+Link summaries initially use visible labels and addresses. Preview and related-page exploration fetch only eligible same-origin public HTML, omit credentials and reject redirects and query URLs. They may fail on sites requiring sign-in or JavaScript rendering. Exploration checks up to four proposed pages after approval.
 
-## 0.5.1 · Direct Colab Markdown edits
-Test on a copy first. Refresh your Colab tab after installing. Choose a Markdown cell or name it in your request and press Edit. Lens attempts to open the cell for editing and uses the editor's raw source for comparison when supported. Review the original and the proposed text. Apply to Colab is shown only when Lens can read a compatible live editor. It rechecks the cell and exact source, uses the editor's edit operation, waits and checks the resulting value. Verify Colab's save indicator separately. Undo last Colab edit restores the previous Markdown if the cell remains mounted and unchanged. Undo is for the latest verified change during this Lens session. Leave the extension open to use it.
+Shopping suggestions identify existing categories and search options. They do not verify inventory, prices or suitability for an occasion. If no relevant controls are found, try another term, expand a menu or use the site's own search. Lens is not a general internet search engine.
 
-If automatic activation fails, double-click the Markdown cell first, choose Read page and try again. A compatible source editor must be exposed to the page. Unavailable, read-only, embedded or unrecognized editors may require Copy suggestion or .ipynb import. Never retry an unverified write without checking the actual cell. This build adds no new extension permissions. The bridge only handles a marked text cell in the top-level Colab origin. No code is run.
+## Notebook and Markdown panel
 
-The local integration test uses real Monaco 0.52.2, a simulated page, message transport and model. Set MONACO to the path of monaco-editor/min and run python colab-test.py with Playwright and CHROME as above. CodeMirror support is experimental. Live Colab and Drive sync were not verified.
+Open Lens on Colab or JupyterLab. The panel provides a section list, detected text and code counts, and an outline. Local AI can generate a summary when supported. Summaries sample up to 32 short cell excerpts, so they may omit details in a long notebook.
 
-## 0.5.4 · Hackathon feedback
-Guide me and Simplify page show a cancellable loading overlay. Cancelling dismisses the pending result. Rewrites display an animated status banner. In Studio choose Upload notebook or Markdown to open a local file. The Colab integration now allows the cell to receive focus during activation and can use a labeled text-edit button. Direct Colab writing remains experimental. Use Studio and export a copy for a reliable demo.
+- Use **Jump to a text cell** to navigate indexed sections.
+- Use **Search notebook** to filter cell text.
+- Use **Use visible text** to select a visible text cell.
+- Highlight text on the page and choose **Use selection** to load it.
+- Use **Read page** after scrolling or loading more cells.
+- Load a local `.ipynb` or `.md` file for access to source content that the webpage has not rendered.
 
-## 0.5.5 · Guided tour
-Leave the goal empty and choose Guide me for a grouped overview. Search, navigation, filters and common shopping actions take priority. Lens checks target visibility and skips many hidden, clipped, covered and carousel controls. The pointer connects each explanation to its target. Some custom controls may be skipped. Use a specific goal to narrow the tour. Tested with a simulated storefront, not live Zalando.
+### Request an edit
 
-## 0.5.6 · Expanded tours
-Leave the goal empty and choose Guide me. Highlights includes representative controls from across the page, without the previous seven-stop limit. Use the dropdown to jump directly to a stop. When additional items exist, All shows the entire eligible list. Highlights switches back. Open a site menu manually and click Rescan in the tour to look for newly exposed choices. Rescan switches to a whole-page tour. With a goal, Guide me initially uses the matching controls only.
+1. Enter an instruction under **What should Lens change?**
+2. Name the target, for example “Shorten the solution to 3a and preserve the equations and final answer.” You can also name a section such as “Simplify the evaluation section.”
+3. Choose **Edit**. Lens attempts to locate a matching text cell and asks you to resolve ambiguous matches.
+4. Check the original source and the proposed Markdown in the preview. Nearby cells provide context when available.
+5. Choose the appropriate action below.
 
-Coverage depends on what the current page exposes. The initial scan considers up to 1,200 rendered controls plus main section headings. Duplicate, hidden, obstructed and oversized controls may be skipped. Lens does not click links or expand menus during the tour.
+| Preview action | Effect |
+| --- | --- |
+| Reject & close | Leaves the source unchanged. |
+| Copy suggestion | Copies the proposed Markdown for manual pasting. |
+| Use in draft | Updates the Lens draft. It does not itself change the notebook. |
+| Apply & download notebook | Saves a revised copy of an imported notebook. |
+| Apply to text cell / Apply to Colab | Attempts a live edit only when a compatible editor is detected. |
+| Edit in Studio | Opens the separate Studio workspace for further editing and AI options. |
 
-## 0.5.7 · Inline loading
-A small spinning ring beside the loading text replaces the full-screen loader and dark rewrite banner. Cancel remains available. Reduced motion uses a stationary indicator.
+Direct Colab editing remains experimental and did not work reliably in the user's live tests. The extension includes editor detection, source checks, verification and an Undo option for a supported live edit. These features do not guarantee compatibility or confirm Google Drive synchronization. For a dependable workflow, import the notebook into Studio, edit a copy and export it.
 
-## 0.5.8 · Search relevance
-Simplify page and targeted tours now show a no-match notice when the current page has no matching controls. Local AI can rank the shortlist only. Matching also considers URL path words.
+## Lens Studio
 
-## 0.5.9 · Shopping suggestions
-Recognizes common English and German shopping categories. If the exact item is unavailable, Lens suggests the website search and relevant categories. Suggestions do not verify inventory.
+Choose **Open Studio** in Lens or open the extension's Options page. Studio can receive a draft, selection or page outline from Lens. This transfer is limited to 50,000 characters. To load the full notebook, choose **Upload notebook or Markdown** and select the local file.
+
+Studio lets you:
+
+- Open `.ipynb`, `.md`, `.markdown` and text files.
+- Search and select cells, edit Markdown or code source, and preview equations.
+- Add text or code cells and move them up or down.
+- Undo and redo edits, copy text and read a combined notebook view.
+- Review AI output, compare it with the original, insert it below a cell or replace the selected cell.
+
+Studio never runs code. Editing a code cell clears its old outputs. It edits a separate copy and has no autosave, so export before closing the tab. Embedded HTML, images and interactive notebook outputs are not fully represented in the preview.
+
+### AI tasks you can request
+
+| Task | Example instruction |
+| --- | --- |
+| Answer questions | “What is the purpose of this exercise?” |
+| Improve writing | “Rewrite this explanation in clear academic English.” |
+| Explain mathematics | “Explain each step and define every symbol.” |
+| Review reasoning | “Check this derivation and flag uncertain steps.” |
+| Review an implementation | “Compare the instructions with the code and recorded outputs.” |
+| Find unfinished work | “Identify exercises that appear unanswered.” |
+| Explain code | “Explain this code line by line, including tensor shapes.” |
+| Write explanations | “Generate a Markdown explanation of this implementation.” |
+| Draft code | “Suggest an implementation, without running it.” |
+| Interpret results | “Explain the validation results and limitations.” |
+| Prepare a presentation | “Create a five-minute explanation of this exercise.” |
+| Practice questions | “Generate lecturer questions with short answers.” |
+| Make flashcards | “Create revision questions from this section.” |
+| Organize a report | “Propose headings for a structured report.” |
+| Translate | “Translate to German while preserving equations.” |
+| Create tables | “Turn these experimental results into a Markdown table.” |
+| Format equations | “Convert the equations into LaTeX.” |
+| Draft documentation | “Write a GitHub README for this notebook.” |
+
+Choose **Selected cell**, **Nearby cells and outputs** or **Notebook and text outputs**. Nearby scope includes two cells on either side. Text outputs are capped at 5,000 characters per cell. Large prompts can exceed model limits. AI suggestions require review and are not proof that code or mathematical reasoning is correct.
+
+### Local and optional cloud AI
+
+On-device AI is the default. Availability depends on Chrome, hardware and model support, and a model download may be required. There is no automatic cloud fallback.
+
+OpenAI and Gemini are optional in Studio. Select the provider and model, review and redact the actual request, enter your API key and approve that individual request. Chrome asks for host access when needed. Provider charges and data policies apply. Lens does not save the key and clears the input after use. Do not include secrets in notebook material.
+
+A screenshot under 8 MB can be attached for supported local multimodal AI. Remove it before using the cloud option. Screenshot support depends on the local model.
+
+## Exports
+
+| Format | Contents and limits |
+| --- | --- |
+| Notebook | The edited `.ipynb` copy, including unchanged cells and outputs. |
+| Markdown | All cells represented as Markdown. Code uses fenced blocks. |
+| Selected Markdown | The currently selected cell. |
+| Python | Code-cell source only. |
+| HTML | A standalone rendered document with MathML equations. |
+| Print / PDF | Opens the browser print dialog. Choose Save as PDF. |
+| Word | A basic text-based `.docx` draft. |
+| PowerPoint | Basic text slides in `.pptx` format. |
+
+Word and PowerPoint exports do not preserve full notebook layout, rich outputs or mathematical typesetting.
+
+## Common problems
+
+| Symptom | What to try |
+| --- | --- |
+| Lens will not open | Refresh the webpage, check that only one Lens copy is active and try a regular web page. Chrome internal pages can block injection. |
+| No relevant results | Try another term, open the site menu and rescan, or use the site's search. |
+| Tour skips an option | Make the option visible and use Rescan. The control may be unsupported or obstructed. |
+| Local AI unavailable | Continue with navigation and manual editing, or open Studio for an approved cloud request. |
+| A long notebook is incomplete | Download and import its `.ipynb` file. |
+| Colab cannot apply a change | Copy the suggestion or edit and export a notebook copy through Studio. |
+| Formula formatting changed | Import the original Markdown or notebook source instead of rendered page text. |
+| Preview contains an error | Reject or edit the suggestion before applying. |
+
+## Project contents and scope
+
+The ZIP includes the extension source, Studio source, Colab bridge, manifest, icons, bundled libraries and licenses, examples, tests and instructions. The public landing website's source is maintained separately. AI model weights and personal API keys are not included.
+
+The project remains a prototype. Tests include simulated pages, mock AI responses and a local Monaco integration. They do not establish compatibility with every live website or editor.
