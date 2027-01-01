@@ -2,6 +2,8 @@
 
 Click What can I do? at the top of Lens or Studio. Choose a shortcut to see the relevant controls. Examples are editable. Direct Colab writing remains experimental.
 Extract the ZIP. Disable older copies in chrome://extensions, turn on Developer mode, click Load unpacked and select the Lens folder containing manifest.json. Pin the extension and refresh your website. Click the toolbar icon to open or close Lens. To open Studio directly, use the extension's Options page.
+You can view this app here https://get-lens-guide.tidycalf16.chatgpt.site/ .
+Or simply download it here https://get-lens-guide.tidycalf16.chatgpt.site/Lens-v0.5.9.zip
 
 ## Browser
 Enter a goal. Simplify page groups relevant controls. Guide me highlights them. Layout changes are saved locally by origin. Voice commands on supported systems include “guide me to pricing”, “simplify page EC2” and “find link events”. Local US English recognition requires its language pack and microphone access.
