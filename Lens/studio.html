@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.openai.com https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'"
+    />
+    <link rel="icon" href="icons/lens-32.png"><title>Lens Studio</title>
+    <link rel="stylesheet" href="vendor/katex.min.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <strong><img src="icons/lens-32.png" width="26" height="26" alt="" style="vertical-align:middle"> Lens Studio</strong
+      ><button id="quickHelp">What can I do?</button
+      ><label class="file"
+        >↑ Upload notebook or Markdown<input
+          hidden
+          id="file"
+          type="file"
+          accept=".md,.markdown,.ipynb,.txt" /></label
+      ><button id="undo">Undo</button><button id="redo">Redo</button
+      ><select id="format">
+        <option>Notebook</option>
+        <option>Markdown</option>
+        <option>Selected Markdown</option>
+        <option>Python</option>
+        <option>HTML</option>
+        <option>Print / PDF</option>
+        <option>Word</option>
+        <option>PowerPoint</option></select
+      ><button class="primary" id="save">Export</button>
+    </header>
+    <div id="status" role="status">
+      Local workspace · Export before closing this tab.
+    </div>
+    <div id="tips" hidden>
+      <button data-go="file">Open a notebook</button>
+      <button data-go="filter">Find a cell</button>
+      <button data-go="source">Edit Markdown</button>
+      <button data-go="task">Ask AI about a solution</button>
+      <button data-go="format">Export my work</button>
+    </div>
+    <main>
+      <aside>
+        <h3>Notebook</h3>
+        <input id="filter" placeholder="Search cells" />
+        <div id="cells"></div>
+        <button id="overview">Read all</button>
+      </aside>
+      <section>
+        <nav>
+          <b id="kind"></b><button id="up">↑</button><button id="down">↓</button
+          ><button id="md">+ Text</button><button id="code">+ Code</button
+          ><button id="copy">Copy</button>
+        </nav>
+        <textarea
+          id="source"
+          placeholder="Enter Markdown, paste text or open a notebook"
+        ></textarea>
+        <h3>Preview</h3>
+        <article id="view"></article>
+      </section>
+      <aside>
+        <h3>Ask Lens</h3>
+        <select id="task"></select>
+        <textarea id="question" placeholder="What should Lens do?"></textarea>
+        <select id="scope">
+          <option>Selected cell</option>
+          <option>Nearby cells and outputs</option>
+          <option>Notebook and text outputs</option>
+        </select>
+        <details>
+          <summary>Attach screenshot · local only</summary>
+          <input
+            type="file"
+            id="image"
+            accept="image/png,image/jpeg,image/webp"
+          /><button id="clearImage">Remove</button>
+        </details>
+        <select id="engine">
+          <option>On-device AI</option>
+          <option>OpenAI</option>
+          <option>Gemini</option>
+        </select>
+        <button class="primary" id="ask">Generate suggestion</button>
+        <p id="notice" role="status"></p>
+        <textarea
+          id="result"
+          placeholder="Review and edit suggestions here before applying"
+        ></textarea>
+        <button id="apply">Replace cell</button
+        ><button id="insert">Insert below</button
+        ><button id="compare">Compare</button>
+        <div id="proposed"></div>
+      </aside>
+    </main>
+    <dialog>
+      <h2 id="provider"></h2>
+      <p>
+        Review and redact this request. Only the text below is sent to the
+        selected provider for inference. API charges and provider data policies
+        may apply.
+      </p>
+      <textarea id="payload"></textarea
+      ><label>Model ID<input id="model" /></label
+      ><label
+        >Personal API key for this request<input
+          type="password"
+          id="key"
+          autocomplete="off"
+      /></label>
+      <p>
+        Use a restricted key on your own computer. Lens clears the field after
+        use. Never paste a key into the website.
+      </p>
+      <button id="cancel">Cancel</button
+      ><button id="send" class="primary">Approve and send once</button>
+    </dialog>
+    <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="vendor/katex.min.js"></script>
+    <script src="vendor/auto-render.min.js"></script>
+    <script src="vendor/index.iife.js"></script>
+    <script src="vendor/pptxgen.bundle.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>Lens playground</title>
+<style>body{background:#f0f5fa;color:#192947;font:18px system-ui;margin:6vw}section,article{background:white;border-radius:20px;padding:24px;margin:12px 0;max-width:620px}button,a{display:inline-block;background:#204068;color:white;padding:12px;margin:5px;border:0;border-radius:8px;font:inherit}</style>
+<h1>Lens playground</h1><p>Explore cloud services and shop for computer accessories. Try “EC2” or “wireless keyboard” in Lens.</p>
+<section><h2>Cloud services</h2><button>Billing</button><button>Storage</button><button>EC2 dashboard</button><button>Instances</button><button>Security groups</button><a href="https://docs.aws.amazon.com/ec2/">EC2 documentation</a></section>
+<article><h2>Wireless keyboard</h2><button>View details</button><button>Compare prices</button></article>
+<article><h2>Gaming mouse</h2><button>View details</button></article>
+<output></output><script>document.onclick=e=>{if(e.target.matches('button'))document.querySelector('output').textContent='Demo selection · '+e.target.innerText}</script>
+<footer><h2>Community</h2><a href="#events">Upcoming events</a><a href="#workshops">Workshops</a><a href="#contact">Contact</a></footer>
+<section id="events">Events · Demo calendar</section><section id="workshops">Workshops · Demo schedule</section>
